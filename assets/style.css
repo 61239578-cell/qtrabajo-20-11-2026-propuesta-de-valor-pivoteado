@@ -1690,3 +1690,74 @@ header { box-shadow: 0 6px 22px rgba(7, 22, 46, .07); }
   -webkit-text-fill-color: #14243a !important;
   border: 1px solid #14243a !important;
 }
+/* ===================================================================
+   BOTONES LEGIBLES EN TODA LA PÁGINA · Smart Fit Cusco
+   Pegar al FINAL de assets/style.css (debajo de todo lo anterior).
+   Idea: cada botón lleva SU PROPIA pareja fondo + letra, así se lee
+   sin importar el color de la sección donde esté (portada, banners,
+   ventana de Colorimetría, etc.).
+   Nota técnica: ":is(#view, body)" da prioridad alta a la regla pero
+   también alcanza a las ventanas emergentes que están fuera de #view.
+   =================================================================== */
+
+/* A) Botón principal (también "label" que funciona como botón, ej. ELEGIR O TOMAR FOTO):
+      fondo azul marino + letra blanca */
+:is(#view, body) :is(a, button, label).btn:not(.o) {
+  background: #14243a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #14243a !important;
+  text-shadow: none !important;
+}
+:is(#view, body) :is(a, button, label).btn:not(.o) * {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+:is(#view, body) :is(a, button, label).btn:not(.o):hover:not(:disabled) {
+  background: #174f83 !important;
+  border-color: #174f83 !important;
+}
+
+/* B) Botón secundario (".o"): fondo blanco + letra azul marino + borde dorado */
+:is(#view, body) :is(a, button, label).btn.o {
+  background: #ffffff !important;
+  color: #14243a !important;
+  -webkit-text-fill-color: #14243a !important;
+  border: 2px solid #c6a15b !important;
+  text-shadow: none !important;
+}
+:is(#view, body) :is(a, button, label).btn.o * {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+:is(#view, body) :is(a, button, label).btn.o:hover:not(:disabled) {
+  background: #f3f7fb !important;
+  border-color: #9b793e !important;
+}
+
+/* C) Sobre la portada con foto y los banners azules: el principal pasa a dorado
+      con letra azul marino para que destaque sobre el fondo oscuro */
+:is(#view, body) :is([class*="hero"], .ban, .of-wrap) :is(a, button, label).btn:not(.o):not(.of-cta) {
+  background: #c6a15b !important;
+  color: #14243a !important;
+  -webkit-text-fill-color: #14243a !important;
+  border: 1px solid #c6a15b !important;
+}
+:is(#view, body) :is([class*="hero"], .ban, .of-wrap) :is(a, button, label).btn:not(.o):not(.of-cta):hover:not(:disabled) {
+  background: #e5c987 !important;
+  border-color: #e5c987 !important;
+}
+
+/* D) Botón de las ofertas flash */
+:is(#view, body) .of-wrap :is(a, button).of-cta {
+  background: #e5c987 !important;
+  color: #14243a !important;
+  -webkit-text-fill-color: #14243a !important;
+  border: 1px solid #e5c987 !important;
+}
+
+/* E) Botones deshabilitados: se ven apagados pero siguen siendo legibles */
+:is(#view, body) :is(a, button).btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
