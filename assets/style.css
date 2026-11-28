@@ -1491,3 +1491,118 @@ section.pg .mod,.pago-qr-box{border-radius:16px;box-shadow:0 8px 26px rgba(7,22,
 #view .pc .bd,#view .im .bd{color:#fff!important;-webkit-text-fill-color:#fff!important;letter-spacing:.04em}
 #view .pc .bd.bnew,#view .im .bd.bnew{background:#e5c987!important;color:#14243a!important;-webkit-text-fill-color:#14243a!important}
 #view .pc .bd.b2,#view .im .bd.b2{background:#174f83!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* ===== Corrección: tema claro fijo (el modo oscuro del dispositivo dejaba texto oscuro sobre fondo oscuro) ===== */
+:root,
+:root:not([data-theme="light"]),
+:root[data-theme="dark"] {
+  color-scheme: light;
+  --bg: #fbf9f6;
+  --ink: #172536;
+  --mut: #536579;
+  --soft: #f3f7fb;
+  --line: #d4deea;
+  --acc: #174f83;
+  --on: #ffffff;
+}
+
+/* Barra "VER PRENDAS DE:" siempre clara */
+#view .gender-pick {
+  background: linear-gradient(135deg, #f3f7fb, #ffffff) !important;
+  border: 1px solid #d4deea !important;
+}
+
+/* Banner "Ofertas de temporada": fondo azul marino y texto claro */
+#view .offer-strip {
+  background: #14243a !important;
+  border-left: 4px solid #c6a15b !important;
+}
+#view .offer-strip,
+#view .offer-strip * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#view .offer-strip p {
+  color: #dbe4ef !important;
+  -webkit-text-fill-color: #dbe4ef !important;
+}
+/* ===================================================================
+   MEJORAS ESTÉTICAS · Smart Fit Cusco
+   Pegar al FINAL de assets/style.css (debajo de la corrección de tema claro).
+   Solo suma detalles: no cambia colores base ni la estructura de la página.
+   =================================================================== */
+
+/* --- Base: desplazamiento suave, selección y barra de scroll con la marca --- */
+html { scroll-behavior: smooth; scrollbar-color: #c6a15b #f3f7fb; scrollbar-width: thin; }
+::selection { background: #e5c987; color: #14243a; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f3f7fb; }
+::-webkit-scrollbar-thumb { background: #c6a15b; border-radius: 999px; border: 2px solid #f3f7fb; }
+
+/* --- Foco visible (accesibilidad con estilo) --- */
+:focus-visible { outline: 3px solid #c6a15b; outline-offset: 2px; border-radius: 4px; }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #174f83 !important;
+  box-shadow: 0 0 0 3px rgba(23, 79, 131, .18);
+}
+
+/* --- Menú: subrayado dorado al pasar el cursor y en la página activa --- */
+nav.m a { border-bottom: 2px solid transparent; transition: color .18s ease, border-color .18s ease; }
+nav.m a:hover, nav.m a.on { border-color: #c6a15b; }
+
+/* --- Títulos de sección con detalle dorado --- */
+.hd h2::after, .sec > .w > h2::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 3px;
+  margin-top: 10px;
+  background: #c6a15b;
+  border-radius: 3px;
+}
+
+/* --- Botones: esquinas suaves y pequeño efecto de elevación --- */
+.btn {
+  border-radius: 10px;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(7, 22, 46, .18); }
+.btn:active:not(:disabled) { transform: translateY(0); box-shadow: none; }
+
+/* --- Tarjetas de producto: más vida al pasar el cursor --- */
+.pc { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+@media (hover: hover) {
+  .pc:hover {
+    transform: translateY(-6px);
+    border-color: #c6a15b;
+    box-shadow: 0 20px 40px rgba(7, 22, 46, .14);
+  }
+  .pc .ph, .pc img { transition: transform .5s ease; }
+  .pc:hover .ph, .pc:hover img { transform: scale(1.04); }
+}
+
+/* --- Filtros y etiquetas (chips): respuesta clara al pasar el cursor --- */
+#view .chip:not(.on):hover,
+#view button.chip:not(.on):hover {
+  border-color: #174f83 !important;
+  background-color: #f3f7fb !important;
+  transform: translateY(-1px);
+}
+#view .chip, #view button.chip { transition: transform .15s ease, border-color .15s ease, background-color .15s ease; }
+
+/* --- Carrito flotante: pequeño rebote al pasar el cursor --- */
+#floatcart { transition: transform .18s ease, box-shadow .18s ease; }
+#floatcart:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(7, 22, 46, .35); }
+
+/* --- Cabecera: sombra más sutil al desplazarse --- */
+header { box-shadow: 0 6px 22px rgba(7, 22, 46, .07); }
+
+/* --- Pie de página: enlaces con desplazamiento suave --- */
+.fc a { transition: color .18s ease, transform .18s ease; display: inline-block; }
+.fc a:hover { transform: translateX(3px); }
+
+/* --- Respeta a quien prefiere menos movimiento --- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn:hover, .pc:hover, .pc:hover .ph, .pc:hover img, #floatcart:hover, .fc a:hover { transform: none !important; }
+}
