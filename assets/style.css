@@ -1606,3 +1606,87 @@ header { box-shadow: 0 6px 22px rgba(7, 22, 46, .07); }
   html { scroll-behavior: auto; }
   .btn:hover, .pc:hover, .pc:hover .ph, .pc:hover img, #floatcart:hover, .fc a:hover { transform: none !important; }
 }
+/* ===================================================================
+   CORRECCIÓN GENERAL DE CONTRASTE · Smart Fit Cusco
+   Pegar al FINAL de assets/style.css (debajo de los bloques anteriores).
+   Regla simple: fondo claro = letra oscura / fondo oscuro = letra clara.
+   =================================================================== */
+
+/* -------------------------------------------------------------------
+   1) SECCIONES CLARAS: títulos oscuros y sin sombra
+   (antes una regla los forzaba a blanco, pensada para cuando el fondo era azul)
+   ------------------------------------------------------------------- */
+#view .sec:not(.ban):not(.hero):not(.of-wrap) .hd h2,
+#view .sec:not(.ban):not(.hero):not(.of-wrap) .hd h2 *,
+#view .sec:not(.ban):not(.hero):not(.of-wrap) > .w > h2 {
+  color: #14243a !important;
+  -webkit-text-fill-color: #14243a !important;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+
+/* -------------------------------------------------------------------
+   2) SECCIONES OSCURAS (hero, banners azules): textos claros
+   ------------------------------------------------------------------- */
+#view :is(.hero, .ban) :is(h1, h2, h3, h4, p, li, small, label) {
+  color: #f7faff !important;
+  -webkit-text-fill-color: #f7faff !important;
+  text-shadow: none !important;
+}
+/* Palabras destacadas en dorado */
+#view :is(.hero, .ban) h1 strong,
+#view :is(.hero, .ban) h2 strong,
+#view :is(.hero, .ban) .up,
+#view .ban .steps b {
+  color: #e0c17f !important;
+  -webkit-text-fill-color: #e0c17f !important;
+}
+
+/* -------------------------------------------------------------------
+   3) BOTONES SOBRE FONDO OSCURO
+   Principal: dorado con letra azul marino. Secundario: borde blanco.
+   ------------------------------------------------------------------- */
+#view :is(.hero, .ban, .of-wrap) :is(a.btn, button.btn):not(.o):not(.of-cta) {
+  background: #c6a15b !important;
+  color: #14243a !important;
+  -webkit-text-fill-color: #14243a !important;
+  border: 1px solid #c6a15b !important;
+}
+#view :is(.hero, .ban, .of-wrap) :is(a.btn, button.btn):not(.o):not(.of-cta):hover {
+  background: #e5c987 !important;
+  border-color: #e5c987 !important;
+}
+
+#view :is(.hero, .ban) :is(a.btn, button.btn).o {
+  background: transparent !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+#view :is(.hero, .ban) :is(a.btn, button.btn).o:hover {
+  background: #ffffff !important;
+  color: #14243a !important;
+  -webkit-text-fill-color: #14243a !important;
+}
+
+/* Botón de las ofertas flash (dorado con letra azul marino) */
+#view .of-wrap :is(a, button).of-cta {
+  background: #e5c987 !important;
+  color: #14243a !important;
+  -webkit-text-fill-color: #14243a !important;
+  border: 1px solid #e5c987 !important;
+  opacity: 1 !important;
+}
+#view .of-wrap :is(a, button).of-cta:hover {
+  background: #f3dfae !important;
+}
+
+/* -------------------------------------------------------------------
+   4) BOTONES SOBRE FONDO CLARO (red de seguridad)
+   ------------------------------------------------------------------- */
+#view .sec:not(.ban):not(.hero):not(.of-wrap) .btn.o {
+  background: #ffffff !important;
+  color: #14243a !important;
+  -webkit-text-fill-color: #14243a !important;
+  border: 1px solid #14243a !important;
+}
